@@ -23,7 +23,7 @@ build command (`npm run build`) and publish folder (`dist`), so every push redep
 ## Keyboard shortcuts (page must have focus)
 | Key | Action |
 | --- | --- |
-| `F` | Start / stop the top timer |
+| `F` | Start / stop the timer |
 | `S` | Start / pause / resume the lap timer |
 | `Space` | Record a lap |
 | `U` | Undo last lap |

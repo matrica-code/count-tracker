@@ -33,7 +33,7 @@ body {
 }
 
 main {
-  max-width: 640px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 12px;
   display: grid;
@@ -53,12 +53,13 @@ main {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
+  min-height: 40px; /* same height with or without a Copy CSV button, so side-by-side cards line up */
 }
 
 h2 { font-size: 1rem; margin: 0; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 
 .clock {
-  font: 600 clamp(2.4rem, 11vw, 3.6rem)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font: 600 clamp(2rem, 6vw, 3.2rem)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -158,13 +159,17 @@ input[type="text"] {
 .bump { animation: bump .18s ease-out; }
 @keyframes bump { 50% { transform: scale(1.15); } }
 
-/* Start/stop timer along the top */
-.stop-timer {
+/* The two timers side by side; stacked when the window is narrow */
+.timers {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  align-items: start;
 }
-.clock.small { font-size: clamp(1.8rem, 8vw, 2.4rem); text-align: left; }
-.stop-timer button { padding: 12px 16px; font-size: 1.05rem; }
+@media (max-width: 560px) {
+  .timers { grid-template-columns: 1fr; }
+}
+/* Line the Timer clock up with the Lap timer clock (which has a "Current lap" line under it) */
+.stop-timer .clock { margin-bottom: 29px; }
+.stop-timer .controls { grid-template-columns: 1fr; }
 button.stop { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }

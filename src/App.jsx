@@ -71,11 +71,13 @@ export default function App() {
 
   return (
     <main>
-      <StopTimer timer={stopTimer} toggle={toggleStopTimer} reset={() => setStopTimer(emptyStopTimer)} />
-      <LapTimer timer={timer} setTimer={setTimer} startStop={startStop} lap={lap} undoLap={undoLap} />
+      <div className="timers">
+        <StopTimer timer={stopTimer} toggle={toggleStopTimer} reset={() => setStopTimer(emptyStopTimer)} />
+        <LapTimer timer={timer} setTimer={setTimer} startStop={startStop} lap={lap} undoLap={undoLap} />
+      </div>
       <Tallies tallies={tallies} setTallies={setTallies} bump={bump} />
       <p className="help">
-        Shortcuts (when this page has focus): <kbd>F</kbd> start/stop top timer · <kbd>S</kbd> start/pause lap
+        Shortcuts (when this page has focus): <kbd>F</kbd> start/stop timer · <kbd>S</kbd> start/pause lap
         timer · <kbd>Space</kbd> lap · <kbd>U</kbd> undo lap · <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> add to first
         three tallies · <kbd>Shift</kbd>+<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> subtract. Everything is saved in this
         browser.
