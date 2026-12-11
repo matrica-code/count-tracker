@@ -11,6 +11,7 @@ npm run dev
 
 ## Code layout
 - `src/App.jsx` – holds the timer and tally data, the actions, and keyboard shortcuts
+- `src/StopTimer.jsx` – start/stop timer along the top
 - `src/LapTimer.jsx` – stopwatch display, buttons and laps table
 - `src/Tallies.jsx` – tally list
 - `src/utils.js` – time formatting, saved-in-browser state hook, CSV copy
@@ -22,10 +23,11 @@ build command (`npm run build`) and publish folder (`dist`), so every push redep
 ## Keyboard shortcuts (page must have focus)
 | Key | Action |
 | --- | --- |
-| `S` | Start / pause / resume |
-| `Space` or `L` | Record a lap |
+| `F` | Start / stop the top timer |
+| `S` | Start / pause / resume the lap timer |
+| `Space` | Record a lap |
 | `U` | Undo last lap |
-| `1`–`9` | +1 to that tally |
-| `Shift`+`1`–`9` | −1 from that tally |
+| `J` `K` `L` | +1 to the first, second, third tally |
+| `Shift`+`J`/`K`/`L` | −1 from that tally |
 
 "Copy CSV" copies laps, or tallies plus a timestamped event log, ready to paste into a spreadsheet.

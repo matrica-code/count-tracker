@@ -157,3 +157,14 @@ input[type="text"] {
 
 .bump { animation: bump .18s ease-out; }
 @keyframes bump { 50% { transform: scale(1.15); } }
+
+/* Start/stop timer along the top */
+.stop-timer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+.clock.small { font-size: clamp(1.8rem, 8vw, 2.4rem); text-align: left; }
+.stop-timer button { padding: 12px 16px; font-size: 1.05rem; }
+button.stop { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }

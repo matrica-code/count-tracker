@@ -7,18 +7,22 @@ export const elapsed = (t) => t.accumulated + (t.running ? Date.now() - t.starte
 
 export const emptyTimer = { running: false, startedAt: 0, accumulated: 0, laps: [] };
 
-// Redraws itself every frame while running; the rest of the page doesn't need to.
-function Clock({ timer }) {
+// Re-renders the calling component every frame while `running` is true.
+export function useTicker(running) {
   const [, setFrame] = useState(0);
   useEffect(() => {
-    if (!timer.running) return;
+    if (!running) return;
     let id = requestAnimationFrame(function loop() {
       setFrame((f) => f + 1);
       id = requestAnimationFrame(loop);
     });
     return () => cancelAnimationFrame(id);
-  }, [timer.running]);
+  }, [running]);
+}
 
+// Only the clock redraws every frame; the rest of the page doesn't need to.
+function Clock({ timer }) {
+  useTicker(timer.running);
   const total = elapsed(timer);
   const lastLap = timer.laps.at(-1)?.total ?? 0;
   return (

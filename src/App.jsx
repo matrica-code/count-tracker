@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import LapTimer, { elapsed, emptyTimer } from './LapTimer.jsx';
-import Tallies from './Tallies.jsx';
+import StopTimer, { emptyStopTimer } from './StopTimer.jsx';
+import Tallies, { TALLY_KEYS } from './Tallies.jsx';
 import { useStoredState } from './utils.js';
 
 const firstTally = [{ id: 'tally-1', name: 'Tally 1', count: 0, events: [] }];
@@ -8,6 +9,15 @@ const firstTally = [{ id: 'tally-1', name: 'Tally 1', count: 0, events: [] }];
 export default function App() {
   const [timer, setTimer] = useStoredState('timer', emptyTimer);
   const [tallies, setTallies] = useStoredState('tallies', firstTally);
+  const [stopTimer, setStopTimer] = useStoredState('stopTimer', emptyStopTimer);
+
+  // ----- Start/stop timer -----
+  const toggleStopTimer = () =>
+    setStopTimer((t) =>
+      t.running
+        ? { running: false, startedAt: 0, accumulated: elapsed(t) }
+        : { ...t, running: true, startedAt: Date.now() },
+    );
 
   // ----- Timer actions -----
   const startStop = () =>
@@ -37,12 +47,13 @@ export default function App() {
     function onKey(e) {
       if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const k = e.key.toLowerCase();
-      if (k === ' ' || k === 'l') { e.preventDefault(); lap(); return; }
+      if (k === ' ') { e.preventDefault(); lap(); return; }
+      if (k === 'f') { e.preventDefault(); toggleStopTimer(); return; }
       if (k === 's') { e.preventDefault(); startStop(); return; }
       if (k === 'u') { e.preventDefault(); undoLap(); return; }
-      // e.code so Shift+1 still means tally 1 (e.key would be "!")
-      const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
-      const tally = m && tallies[m[1] - 1];
+      // J, K, L = first three tallies (Shift subtracts)
+      const i = TALLY_KEYS.indexOf(k);
+      const tally = i >= 0 && tallies[i];
       if (tally) { e.preventDefault(); bump(tally.id, e.shiftKey ? -1 : 1); }
     }
     // After a mouse click, drop focus from the button so Space doesn't click it again.
@@ -60,12 +71,14 @@ export default function App() {
 
   return (
     <main>
+      <StopTimer timer={stopTimer} toggle={toggleStopTimer} reset={() => setStopTimer(emptyStopTimer)} />
       <LapTimer timer={timer} setTimer={setTimer} startStop={startStop} lap={lap} undoLap={undoLap} />
       <Tallies tallies={tallies} setTallies={setTallies} bump={bump} />
       <p className="help">
-        Shortcuts (when this page has focus): <kbd>S</kbd> start/pause · <kbd>Space</kbd> or <kbd>L</kbd> lap ·{' '}
-        <kbd>U</kbd> undo lap · <kbd>1</kbd>–<kbd>9</kbd> add to tally · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>9</kbd>{' '}
-        subtract. Everything is saved in this browser.
+        Shortcuts (when this page has focus): <kbd>F</kbd> start/stop top timer · <kbd>S</kbd> start/pause lap
+        timer · <kbd>Space</kbd> lap · <kbd>U</kbd> undo lap · <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> add to first
+        three tallies · <kbd>Shift</kbd>+<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> subtract. Everything is saved in this
+        browser.
       </p>
     </main>
   );

@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { fmt } from './utils.js';
 import CopyButton from './CopyButton.jsx';
 
+// Keyboard keys for the first tallies, in order.
+export const TALLY_KEYS = ['j', 'k', 'l'];
+
 function Tally({ tally, index, onBump, onChange, onDelete }) {
   const lastPlus = tally.events.findLast((ev) => ev.delta > 0);
   return (
     <li className="tally">
-      <span className="key" title="Keyboard shortcut">{index < 9 ? index + 1 : ''}</span>
+      <span className="key" title="Keyboard shortcut">{TALLY_KEYS[index]?.toUpperCase() ?? ''}</span>
       <input
         className="name"
         type="text"
