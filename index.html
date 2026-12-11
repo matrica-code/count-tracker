@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lap Timer &amp; Tallies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- ===== Lap timer ===== -->
+    <section class="card" aria-labelledby="timer-h">
+      <header class="card-head">
+        <h2 id="timer-h">Lap timer</h2>
+        <div class="head-actions">
+          <button type="button" class="ghost" id="copy-laps" title="Copy laps as CSV">Copy CSV</button>
+        </div>
+      </header>
+
+      <div class="clock" id="clock" aria-live="off">00:00.00</div>
+      <div class="sub-clock">Current lap: <span id="lap-clock">00:00.00</span></div>
+
+      <div class="controls">
+        <button type="button" id="start" class="primary">Start <kbd>S</kbd></button>
+        <button type="button" id="lap" class="lap" disabled>Lap <kbd>Space</kbd></button>
+        <button type="button" id="undo-lap" class="ghost" disabled title="Remove last lap">Undo lap <kbd>U</kbd></button>
+        <button type="button" id="reset" class="ghost danger">Reset</button>
+      </div>
+
+      <table class="laps" id="laps-table" hidden>
+        <thead>
+          <tr><th>#</th><th>Lap</th><th>Total</th><th>Note</th></tr>
+        </thead>
+        <tbody id="laps-body"></tbody>
+      </table>
+      <p class="empty" id="laps-empty">No laps yet.</p>
+    </section>
+
+    <!-- ===== Tallies ===== -->
+    <section class="card" aria-labelledby="tally-h">
+      <header class="card-head">
+        <h2 id="tally-h">Tallies</h2>
+        <div class="head-actions">
+          <button type="button" class="ghost" id="copy-tallies" title="Copy tallies as CSV">Copy CSV</button>
+        </div>
+      </header>
+
+      <form id="add-tally" class="add-tally">
+        <input id="tally-name" type="text" placeholder="New tally name" maxlength="40" autocomplete="off">
+        <button type="submit" class="primary">Add</button>
+      </form>
+
+      <ul class="tallies" id="tallies"></ul>
+      <p class="empty" id="tallies-empty">No tallies yet. Add one above.</p>
+    </section>
+
+    <p class="help">
+      Shortcuts (when this page has focus): <kbd>S</kbd> start/pause ·
+      <kbd>Space</kbd> or <kbd>L</kbd> lap · <kbd>U</kbd> undo lap ·
+      <kbd>1</kbd>–<kbd>9</kbd> add to tally · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>9</kbd> subtract.
+      Everything is saved in this browser.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

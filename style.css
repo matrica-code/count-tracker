@@ -1,0 +1,159 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1d2330;
+  --muted: #6b7280;
+  --line: #e3e6eb;
+  --primary: #2563eb;
+  --lap: #059669;
+  --danger: #dc2626;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --card: #1b1e25;
+    --text: #e8eaee;
+    --muted: #9aa1ad;
+    --line: #2c313b;
+    --primary: #3b82f6;
+    --lap: #10b981;
+    --danger: #ef4444;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+h2 { font-size: 1rem; margin: 0; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+.clock {
+  font: 600 clamp(2.4rem, 11vw, 3.6rem)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.sub-clock {
+  text-align: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+.sub-clock span { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+button.lap { background: var(--lap); border-color: var(--lap); color: #fff; font-weight: 600; }
+button.danger { color: var(--danger); }
+button.ghost:hover:not(:disabled) { background: var(--line); }
+.controls button { padding: 14px 12px; font-size: 1.05rem; }
+
+kbd {
+  font: 11px ui-monospace, Menlo, Consolas, monospace;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 4px;
+  opacity: .7;
+  margin-left: 4px;
+}
+
+.laps {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.laps th, .laps td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+.laps th { color: var(--muted); font-weight: 500; font-size: .85rem; }
+.laps td:nth-child(2), .laps td:nth-child(3) { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+.laps td:first-child { color: var(--muted); width: 2.5em; }
+.laps tbody tr:first-child td { font-weight: 600; }
+.laps input { width: 100%; min-width: 6em; }
+
+input[type="text"] {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.laps input[type="text"] { border-color: transparent; padding: 2px 4px; }
+.laps input[type="text"]:hover, .laps input[type="text"]:focus { border-color: var(--line); }
+
+.add-tally { display: flex; gap: 8px; margin-bottom: 8px; }
+.add-tally input { flex: 1; }
+
+.tallies { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tally {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.tally .key { color: var(--muted); font: 12px ui-monospace, Menlo, Consolas, monospace; width: 1.4em; text-align: center; }
+.tally .name { border-color: transparent; font-weight: 600; min-width: 0; width: 100%; }
+.tally .name:hover, .tally .name:focus { border-color: var(--line); }
+.tally .count {
+  font: 600 1.6rem/1 ui-monospace, Menlo, Consolas, monospace;
+  min-width: 2.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tally .plus { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; font-size: 1.2rem; padding: 6px 18px; }
+.tally .minus { font-weight: 700; font-size: 1.2rem; padding: 6px 12px; }
+.tally .more { grid-column: 2 / -1; display: flex; gap: 8px; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+.tally .more button { padding: 2px 8px; font-size: .8rem; }
+
+.empty { color: var(--muted); margin: 10px 0 0; font-size: .9rem; }
+.help { color: var(--muted); font-size: .8rem; margin: 0 4px; }
+
+.bump { animation: bump .18s ease-out; }
+@keyframes bump { 50% { transform: scale(1.15); } }
