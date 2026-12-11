@@ -1,11 +1,23 @@
 # Lap Timer & Tallies
 
-A single-page static app: a stopwatch with laps, plus any number of tally counters.
-No build step. Data is saved in the browser's localStorage.
+A React (Vite) app: a stopwatch with laps, plus any number of tally counters.
+Data is saved in the browser's localStorage.
+
+## Run locally
+```
+npm install
+npm run dev
+```
+
+## Code layout
+- `src/App.jsx` – holds the timer and tally data, the actions, and keyboard shortcuts
+- `src/LapTimer.jsx` – stopwatch display, buttons and laps table
+- `src/Tallies.jsx` – tally list
+- `src/utils.js` – time formatting, saved-in-browser state hook, CSV copy
 
 ## Deploy to Netlify
-- **Drag & drop:** drop this folder on https://app.netlify.com/drop, or
-- **From Git:** "Add new site → Import from Git", pick this repo. `netlify.toml` already sets the publish directory to `.`; leave the build command empty.
+In Netlify, link this GitHub repo (Import from Git). `netlify.toml` already sets the
+build command (`npm run build`) and publish folder (`dist`), so every push redeploys.
 
 ## Keyboard shortcuts (page must have focus)
 | Key | Action |
